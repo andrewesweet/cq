@@ -26,9 +26,15 @@ def _build_parser() -> argparse.ArgumentParser:
     check = bash_sub.add_parser("check", help="Check formatting + lint")
     check.add_argument("--fix", action="store_true", help="Auto-fix formatting")
     check.add_argument("--files", nargs="+", default=None, help="Files to check")
+    check.add_argument(
+        "--exclude", nargs="+", default=None, help="Directories to exclude"
+    )
 
     fmt = bash_sub.add_parser("format", help="Format bash files (shfmt -w)")
     fmt.add_argument("--files", nargs="+", default=None, help="Files to format")
+    fmt.add_argument(
+        "--exclude", nargs="+", default=None, help="Directories to exclude"
+    )
 
     return parser
 
@@ -52,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _bash(args: argparse.Namespace) -> int:
-    files = collect_bash_files(".", files=args.files)
+    files = collect_bash_files(".", files=args.files, exclude=args.exclude)
 
     if not files:
         print("cq: no bash files found")
