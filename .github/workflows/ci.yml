@@ -25,4 +25,4 @@ jobs:
         run: uv run pytest -v
 
       - name: Self-check
-        run: uv run cq bash check
+        run: uv run cq bash check --exclude tests/fixtures

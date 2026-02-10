@@ -29,3 +29,9 @@ def test_explicit_file_list_filters():
     )
     assert len(files) == 1
     assert files[0].name == "good.sh"
+
+
+def test_exclude_directories(fixtures_dir):
+    tests_dir = fixtures_dir.parent
+    files = collect_bash_files(tests_dir, exclude=["fixtures"])
+    assert files == []
