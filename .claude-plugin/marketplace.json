@@ -1,0 +1,16 @@
+{
+  "name": "cq",
+  "owner": {
+    "name": "Andrew Sweet"
+  },
+  "metadata": {
+    "description": "cq code quality toolkit — Claude Code plugins"
+  },
+  "plugins": [
+    {
+      "name": "cq-bash",
+      "source": "./plugins/cq-bash",
+      "description": "Bash code quality — shfmt + shellcheck via cq CLI"
+    }
+  ]
+}

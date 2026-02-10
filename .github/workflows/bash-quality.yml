@@ -1,0 +1,43 @@
+name: Bash Quality
+
+on:
+  workflow_call:
+    inputs:
+      cq-ref:
+        description: "Git ref of cq to use"
+        required: false
+        type: string
+        default: main
+      directory:
+        description: "Directory to check"
+        required: false
+        type: string
+        default: "."
+
+jobs:
+  bash-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: andrewesweet/cq
+          ref: ${{ inputs.cq-ref }}
+          path: .cq
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+
+      - uses: mfinelli/setup-shfmt@v4
+
+      - name: Verify shellcheck
+        run: shellcheck --version
+
+      - name: Install cq
+        run: uv pip install --system .cq/
+
+      - name: Run bash quality checks
+        run: cq bash check
+        working-directory: ${{ inputs.directory }}

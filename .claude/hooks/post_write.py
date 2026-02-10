@@ -1,0 +1,1 @@
+../../plugins/cq-bash/scripts/post_write.py

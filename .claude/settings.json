@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cq bash*)",
+      "Bash(pytest*)",
+      "Bash(invoke *)",
+      "Bash(shfmt *)",
+      "Bash(shellcheck *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/post_write.py",
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

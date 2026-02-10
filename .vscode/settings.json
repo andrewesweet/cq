@@ -1,0 +1,8 @@
+{
+  "[shellscript]": {
+    "editor.defaultFormatter": "mkhl.shfmt",
+    "editor.formatOnSave": true
+  },
+  "shellcheck.customArgs": ["--severity=warning"],
+  "files.eol": "\n"
+}

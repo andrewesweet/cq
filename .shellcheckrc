@@ -1,0 +1,11 @@
+shell=bash
+external-sources=true
+
+# Curated optional checks
+enable=add-default-case
+enable=avoid-negated-conditions
+enable=check-extra-masked-returns
+enable=check-set-e-suppressed
+enable=check-unassigned-uppercase
+enable=deprecate-which
+enable=require-double-brackets

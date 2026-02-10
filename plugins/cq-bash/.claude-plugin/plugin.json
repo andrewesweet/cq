@@ -1,0 +1,11 @@
+{
+  "name": "cq-bash",
+  "version": "0.1.0",
+  "description": "Bash code quality — shfmt + shellcheck via cq CLI. Provides /bash-check and /bash-review skills, plus auto-lint on write.",
+  "author": {
+    "name": "Andrew Sweet"
+  },
+  "repository": "https://github.com/andrewesweet/cq",
+  "license": "MIT",
+  "keywords": ["bash", "shellcheck", "shfmt", "linting", "formatting"]
+}
