@@ -1,0 +1,11 @@
+{
+  "name": "cq-python",
+  "version": "0.1.0",
+  "description": "Python code quality — ruff format + ruff check + pyright via cq CLI. Provides /python-check and /python-review skills, plus auto-lint on write.",
+  "author": {
+    "name": "Andrew Sweet"
+  },
+  "repository": "https://github.com/andrewesweet/cq",
+  "license": "MIT",
+  "keywords": ["python", "ruff", "pyright", "linting", "formatting", "type-checking"]
+}

@@ -1,8 +1,7 @@
 """CLI integration tests."""
 
-from tests.conftest import FIXTURES
-
 from cq.cli import main
+from tests.conftest import FIXTURES
 
 
 def test_check_good_file():

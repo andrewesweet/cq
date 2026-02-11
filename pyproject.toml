@@ -13,13 +13,46 @@ requires-python = ">=3.9"
 cq = "cq.cli:cli"
 
 [project.optional-dependencies]
-dev = ["invoke>=2.0", "pytest>=7.0"]
+dev = ["invoke>=2.0", "pytest>=7.0", "ruff>=0.8.0", "pyright>=1.1.0"]
 
 [dependency-groups]
-dev = ["invoke>=2.0", "pytest>=7.0"]
+dev = ["invoke>=2.0", "pytest>=7.0", "ruff>=0.8.0", "pyright>=1.1.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = [
+    "F", "E", "W", "I", "UP", "B", "S", "D", "C90",
+    "A", "N", "PERF", "SIM", "PTH", "RUF", "PIE", "C4",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.isort]
+known-first-party = ["cq"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "D"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.pyright]
+typeCheckingMode = "standard"
+pythonVersion = "3.9"
+venvPath = "."
+venv = ".venv"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

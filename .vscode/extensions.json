@@ -1,6 +1,9 @@
 {
   "recommendations": [
     "mads-hartmann.bash-ide-vscode",
-    "mkhl.shfmt"
+    "timonwong.shellcheck",
+    "mkhl.shfmt",
+    "charliermarsh.ruff",
+    "ms-python.vscode-pylance"
   ]
 }

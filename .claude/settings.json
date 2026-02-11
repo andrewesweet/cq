@@ -2,10 +2,13 @@
   "permissions": {
     "allow": [
       "Bash(cq bash*)",
+      "Bash(cq python*)",
       "Bash(pytest*)",
       "Bash(invoke *)",
       "Bash(shfmt *)",
-      "Bash(shellcheck *)"
+      "Bash(shellcheck *)",
+      "Bash(ruff *)",
+      "Bash(pyright *)"
     ]
   },
   "hooks": {
@@ -16,6 +19,11 @@
           {
             "type": "command",
             "command": "python3 .claude/hooks/post_write.py",
+            "async": true
+          },
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/post_write_python.py",
             "async": true
           }
         ]

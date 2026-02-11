@@ -1,0 +1,38 @@
+name: Python Quality
+
+on:
+  workflow_call:
+    inputs:
+      cq-ref:
+        description: "Git ref of cq to use"
+        required: false
+        type: string
+        default: main
+      directory:
+        description: "Directory to check"
+        required: false
+        type: string
+        default: "."
+
+jobs:
+  python-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: andrewesweet/cq
+          ref: ${{ inputs.cq-ref }}
+          path: .cq
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install cq
+        run: uv pip install --system .cq/
+
+      - name: Run Python quality checks
+        run: cq python check
+        working-directory: ${{ inputs.directory }}

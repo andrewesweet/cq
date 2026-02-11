@@ -1,6 +1,6 @@
 """Invoke tasks for Bash code quality."""
 
-from invoke import task
+from invoke import task  # type: ignore[attr-defined]
 
 
 @task(
@@ -20,7 +20,7 @@ def check(c, fix=False, files=""):
 
 
 @task(help={"files": "Space-separated list of files to format"})
-def format(c, files=""):
+def format(c, files=""):  # noqa: A001
     """Format Bash files with shfmt."""
     cmd = "cq bash format"
     if files:

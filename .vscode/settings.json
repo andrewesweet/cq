@@ -4,5 +4,10 @@
     "editor.formatOnSave": true
   },
   "shellcheck.customArgs": ["--severity=warning"],
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true
+  },
+  "python.analysis.typeCheckingMode": "standard",
   "files.eol": "\n"
 }

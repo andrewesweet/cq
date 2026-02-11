@@ -1,8 +1,7 @@
 """Tests for bash file discovery."""
 
-from tests.conftest import FIXTURES
-
 from cq.bash.common import collect_bash_files
+from tests.conftest import FIXTURES
 
 
 def test_discovers_sh_files(fixtures_dir):

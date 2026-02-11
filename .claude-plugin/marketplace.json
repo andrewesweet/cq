@@ -11,6 +11,11 @@
       "name": "cq-bash",
       "source": "./plugins/cq-bash",
       "description": "Bash code quality — shfmt + shellcheck via cq CLI"
+    },
+    {
+      "name": "cq-python",
+      "source": "./plugins/cq-python",
+      "description": "Python code quality — ruff format + ruff check + pyright via cq CLI"
     }
   ]
 }

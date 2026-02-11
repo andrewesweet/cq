@@ -7,6 +7,7 @@ import sys
 
 
 def main() -> int:
+    """Check Bash files on write and report issues."""
     try:
         event = json.load(sys.stdin)
     except (json.JSONDecodeError, ValueError):
@@ -20,11 +21,11 @@ def main() -> int:
     if not file_path:
         return 0
 
-    if not (file_path.endswith(".sh") or file_path.endswith(".bash")):
+    if not file_path.endswith((".sh", ".bash")):
         return 0
 
-    result = subprocess.run(
-        ["cq", "bash", "check", "--files", file_path],
+    result = subprocess.run(  # noqa: S603
+        ["cq", "bash", "check", "--files", file_path],  # noqa: S607
         capture_output=True,
         text=True,
     )

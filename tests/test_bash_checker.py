@@ -1,8 +1,7 @@
 """Tests for shellcheck wrapper."""
 
-from tests.conftest import FIXTURES
-
 from cq.bash.checker import check
+from tests.conftest import FIXTURES
 
 
 def test_check_passes_good_file():

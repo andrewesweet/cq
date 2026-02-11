@@ -22,13 +22,29 @@ def run_tool(cmd: list[str], cwd: str | Path | None = None) -> ToolResult:
 
     Never raises on non-zero exit — the caller decides what exit codes mean.
     """
-    proc = subprocess.run(cmd, capture_output=True, text=True, cwd=cwd)
+    proc = subprocess.run(cmd, capture_output=True, text=True, cwd=cwd)  # noqa: S603
     return ToolResult(
         ok=proc.returncode == 0,
         stdout=proc.stdout,
         stderr=proc.stderr,
         returncode=proc.returncode,
     )
+
+
+def is_python_file(path: str | Path) -> bool:
+    """Return ``True`` if *path* looks like a Python file.
+
+    Checks the extension (``.py`` / ``.pyi`` / ``.pyw``) first, then falls back to
+    reading the first line for a ``#!/…python`` shebang.
+    """
+    p = Path(path)
+    if p.suffix in (".py", ".pyi", ".pyw"):
+        return True
+    try:
+        first_line = p.read_text(encoding="utf-8", errors="replace").split("\n", 1)[0]
+        return "python" in first_line and first_line.startswith("#!")
+    except (OSError, UnicodeDecodeError):
+        return False
 
 
 def is_bash_file(path: str | Path) -> bool:

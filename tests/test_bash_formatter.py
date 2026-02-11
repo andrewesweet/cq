@@ -2,9 +2,8 @@
 
 import shutil
 
-from tests.conftest import FIXTURES
-
 from cq.bash.formatter import check, fix
+from tests.conftest import FIXTURES
 
 
 def test_check_passes_good_file():
